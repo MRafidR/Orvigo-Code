@@ -102,7 +102,7 @@ const Header = () => {
             </Link>
           ))}
           <button 
-            onClick={openWhatsApp}
+            onClick={() => setIsModalOpen(true)}
             className="btn-purple"
             style={{
               padding: '0.5rem 1.25rem',
