@@ -372,6 +372,17 @@ const ServicePage = ({ serviceKey, heroImage }) => {
           </div>
         </div>
       </section>
+
+      {/* Lead Form Modal */}
+      <LeadFormModal 
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSelectedProblem('');
+        }}
+        serviceType={service.title}
+        prefilledProblem={selectedProblem}
+      />
     </div>
   );
 };
