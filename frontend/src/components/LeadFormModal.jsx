@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { X, Loader2 } from 'lucide-react';
 import { submitLeadForm } from '../mock';
 
 const LeadFormModal = ({ isOpen, onClose, serviceType = 'General Inquiry', prefilledProblem = '' }) => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
