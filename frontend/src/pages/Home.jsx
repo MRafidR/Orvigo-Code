@@ -51,9 +51,9 @@ const Home = () => {
             flexWrap: 'wrap',
             marginBottom: '2rem'
           }}>
-            <button onClick={openWhatsApp} className="btn-primary">
-              <Icons.MessageCircle size={20} />
-              Book on WhatsApp
+            <button onClick={() => setIsModalOpen(true)} className="btn-primary">
+              <Icons.Calendar size={20} />
+              Book Now
             </button>
             <a href={`tel:${contactInfo.phone}`} className="btn-secondary">
               <Icons.Phone size={20} />
