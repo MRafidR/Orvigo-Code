@@ -121,6 +121,7 @@ const ServicePage = ({ serviceKey, heroImage }) => {
               return (
                 <div
                   key={index}
+                  onClick={() => openLeadForm(problem.text)}
                   style={{
                     background: 'var(--bg-card)',
                     padding: '1.5rem',
@@ -129,12 +130,13 @@ const ServicePage = ({ serviceKey, heroImage }) => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '1rem',
-                    transition: 'all 0.2s ease'
+                    transition: 'all 0.2s ease',
+                    cursor: 'pointer'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.borderColor = 'var(--brand-purple)';
                     e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.2)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.borderColor = 'var(--border-light)';
