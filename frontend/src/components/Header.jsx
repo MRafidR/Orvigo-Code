@@ -17,11 +17,6 @@ const Header = () => {
     { name: 'Water Purifier', path: '/water-purifier-repair' }
   ];
 
-  const openWhatsApp = () => {
-    const message = encodeURIComponent('Hi, I need home appliance repair service in Bengaluru. Please contact me.');
-    window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`, '_blank');
-  };
-
   return (
     <header className="nav-header">
       <div style={{
