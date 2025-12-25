@@ -253,7 +253,30 @@ const ServicePage = ({ serviceKey, heroImage }) => {
               Technician at your doorstep in 30 minutes
             </p>
           </div>
-          <LeadForm serviceType={service.title} />
+          <div style={{
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-light)',
+            borderRadius: '12px',
+            padding: '3rem 2rem',
+            textAlign: 'center',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)'
+          }}>
+            <p style={{
+              fontSize: '1.1rem',
+              color: 'var(--text-secondary)',
+              marginBottom: '1.5rem'
+            }}>
+              Click to book your repair service now
+            </p>
+            <button 
+              onClick={() => openLeadForm()}
+              className="btn-purple"
+              style={{ fontSize: '1.1rem' }}
+            >
+              <Icons.Calendar size={22} />
+              Book Repair Now
+            </button>
+          </div>
         </div>
       </section>
 
