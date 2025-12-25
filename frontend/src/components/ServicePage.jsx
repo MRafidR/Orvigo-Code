@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { serviceDetails, contactInfo } from '../mock';
 import * as Icons from 'lucide-react';
-import LeadForm from '../components/LeadForm';
-import { MessageCircle, Phone, CheckCircle2 } from 'lucide-react';
+import LeadFormModal from '../components/LeadFormModal';
+import { Phone, CheckCircle2 } from 'lucide-react';
 
 const ServicePage = ({ serviceKey, heroImage }) => {
   const service = serviceDetails[serviceKey];
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedProblem, setSelectedProblem] = useState('');
   
-  const openWhatsApp = (serviceName) => {
-    const message = encodeURIComponent(`Hi, I need ${serviceName} in Bengaluru. Please contact me.`);
-    window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`, '_blank');
+  const openLeadForm = (problem = '') => {
+    setSelectedProblem(problem);
+    setIsModalOpen(true);
   };
 
   if (!service) return <div>Service not found</div>;
