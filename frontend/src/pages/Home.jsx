@@ -349,7 +349,30 @@ const Home = () => {
               Technician at your doorstep in 30 minutes
             </p>
           </div>
-          <LeadForm serviceType="General Inquiry" />
+          <div style={{
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-light)',
+            borderRadius: '12px',
+            padding: '3rem 2rem',
+            textAlign: 'center',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)'
+          }}>
+            <p style={{
+              fontSize: '1.1rem',
+              color: 'var(--text-secondary)',
+              marginBottom: '1.5rem'
+            }}>
+              Fill the form and our technician will reach you in 30 minutes
+            </p>
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="btn-purple"
+              style={{ fontSize: '1.1rem' }}
+            >
+              <Icons.Calendar size={22} />
+              Book Your Repair Now
+            </button>
+          </div>
         </div>
       </section>
 
