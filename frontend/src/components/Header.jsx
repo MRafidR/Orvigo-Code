@@ -171,16 +171,23 @@ const Header = () => {
           ))}
           <button 
             onClick={() => {
-              openWhatsApp();
+              setIsModalOpen(true);
               setIsMenuOpen(false);
             }}
             className="btn-purple"
             style={{ marginTop: '0.5rem' }}
           >
-            Book on WhatsApp
+            Book Now
           </button>
         </div>
       )}
+
+      {/* Lead Form Modal */}
+      <LeadFormModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        serviceType="General Inquiry"
+      />
 
       <style>{`
         @media (min-width: 768px) {
