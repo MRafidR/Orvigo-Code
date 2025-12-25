@@ -11,6 +11,7 @@ import RefrigeratorRepair from "./pages/RefrigeratorRepair";
 import WashingMachineRepair from "./pages/WashingMachineRepair";
 import WaterPurifierRepair from "./pages/WaterPurifierRepair";
 import OtherAppliances from "./pages/OtherAppliances";
+import ThankYou from "./pages/ThankYou";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/washing-machine-repair" element={<WashingMachineRepair />} />
           <Route path="/water-purifier-repair" element={<WaterPurifierRepair />} />
           <Route path="/other-appliances" element={<OtherAppliances />} />
+          <Route path="/thank-you" element={<ThankYou />} />
         </Routes>
         <Footer />
         <StickyButtons />
