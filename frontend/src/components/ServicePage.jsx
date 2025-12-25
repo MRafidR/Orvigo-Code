@@ -1,0 +1,352 @@
+import React from 'react';
+import { serviceDetails, contactInfo } from '../mock';
+import * as Icons from 'lucide-react';
+import LeadForm from '../components/LeadForm';
+import { MessageCircle, Phone, CheckCircle2 } from 'lucide-react';
+
+const ServicePage = ({ serviceKey, heroImage }) => {
+  const service = serviceDetails[serviceKey];
+  
+  const openWhatsApp = (serviceName) => {
+    const message = encodeURIComponent(`Hi, I need ${serviceName} in Bengaluru. Please contact me.`);
+    window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`, '_blank');
+  };
+
+  if (!service) return <div>Service not found</div>;
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section style={{
+        background: 'var(--gradient-hero)',
+        paddingTop: '6rem',
+        paddingBottom: '3rem',
+        textAlign: 'center'
+      }}>
+        <div className="container" style={{ maxWidth: '900px' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            background: 'var(--accent-wash)',
+            border: '1px solid var(--accent-primary)',
+            borderRadius: '9999px',
+            padding: '0.5rem 1rem',
+            marginBottom: '1.5rem',
+            fontSize: '0.9rem',
+            color: 'var(--accent-text)',
+            fontWeight: '500'
+          }}>
+            <Icons.Clock size={16} />
+            30-Minute Response Time in Bengaluru
+          </div>
+
+          <h1 className="heading-1" style={{ marginBottom: '0.75rem' }}>
+            {service.title}
+          </h1>
+          
+          <p className="body-large" style={{ 
+            color: 'var(--text-secondary)',
+            marginBottom: '2rem'
+          }}>
+            {service.subtitle}
+          </p>
+
+          <div style={{
+            display: 'flex',
+            gap: '1rem',
+            justifyContent: 'center',
+            flexWrap: 'wrap'
+          }}>
+            <button 
+              onClick={() => openWhatsApp(service.title)} 
+              className="btn-primary"
+            >
+              <MessageCircle size={20} />
+              Book on WhatsApp
+            </button>
+            <a href={`tel:${contactInfo.phone}`} className="btn-secondary">
+              <Phone size={20} />
+              Call Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Hero Image */}
+      {heroImage && (
+        <section style={{ margin: '0 auto', maxWidth: '1200px', padding: '2rem 1.5rem' }}>
+          <div style={{
+            borderRadius: '16px',
+            overflow: 'hidden',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
+            maxHeight: '400px'
+          }}>
+            <img 
+              src={heroImage}
+              alt={service.title}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover'
+              }}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Common Problems Section */}
+      <section className="section-spacing" style={{ background: 'var(--bg-page)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
+              Common Problems We Fix
+            </h2>
+            <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+              Expert solutions for all {service.title.toLowerCase()} issues
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+            gap: '1.5rem',
+            maxWidth: '900px',
+            margin: '0 auto'
+          }}>
+            {service.problems.map((problem, index) => {
+              const IconComponent = Icons[problem.icon];
+              return (
+                <div
+                  key={index}
+                  style={{
+                    background: 'var(--bg-card)',
+                    padding: '1.5rem',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border-light)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '1rem',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--brand-purple)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border-light)';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  <div style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '10px',
+                    background: 'var(--brand-purple-wash)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--brand-purple)',
+                    flexShrink: 0
+                  }}>
+                    {IconComponent && <IconComponent size={24} />}
+                  </div>
+                  <span style={{
+                    fontSize: '1rem',
+                    fontWeight: '500',
+                    color: 'var(--text-primary)'
+                  }}>
+                    {problem.text}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us for This Service */}
+      <section className="section-spacing" style={{ background: 'var(--bg-section)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
+              Why Choose Our {service.title} Service?
+            </h2>
+            <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+              Professional and reliable service you can trust
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '2rem'
+          }}>
+            {[
+              { icon: 'Clock', title: 'Same-Day Service', desc: '30-minute response time, most repairs completed same day' },
+              { icon: 'Award', title: 'Experienced Technicians', desc: 'Trained professionals with years of expertise' },
+              { icon: 'IndianRupee', title: 'Transparent Pricing', desc: 'No hidden charges, upfront and affordable rates' },
+              { icon: 'Package', title: 'Genuine Spare Parts', desc: 'Only authentic parts used for lasting repairs' },
+              { icon: 'Shield', title: 'Service Warranty', desc: 'All repairs backed by service warranty' },
+              { icon: 'MapPin', title: 'Local Bengaluru Service', desc: 'Serving all areas across Bengaluru' }
+            ].map((item, index) => {
+              const IconComponent = Icons[item.icon];
+              return (
+                <div
+                  key={index}
+                  style={{
+                    background: 'var(--bg-card)',
+                    padding: '1.5rem',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border-light)'
+                  }}
+                >
+                  <div style={{
+                    width: '56px',
+                    height: '56px',
+                    borderRadius: '12px',
+                    background: 'var(--accent-wash)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: '1rem',
+                    color: 'var(--accent-text)'
+                  }}>
+                    {IconComponent && <IconComponent size={26} />}
+                  </div>
+                  <h3 style={{
+                    fontSize: '1.1rem',
+                    fontWeight: '600',
+                    color: 'var(--text-primary)',
+                    marginBottom: '0.5rem'
+                  }}>
+                    {item.title}
+                  </h3>
+                  <p style={{
+                    fontSize: '0.95rem',
+                    color: 'var(--text-secondary)',
+                    lineHeight: '1.5'
+                  }}>
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Lead Form Section */}
+      <section className="section-spacing" style={{ background: 'var(--bg-page)' }}>
+        <div className="container" style={{ maxWidth: '600px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
+              Get Instant {service.title}
+            </h2>
+            <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+              Technician at your doorstep in 30 minutes
+            </p>
+          </div>
+          <LeadForm serviceType={service.title} />
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="section-spacing" style={{ background: 'var(--bg-section)' }}>
+        <div className="container">
+          <div style={{
+            background: 'var(--gradient-purple)',
+            borderRadius: '16px',
+            padding: '3rem 2rem',
+            textAlign: 'center',
+            color: 'white'
+          }}>
+            <h2 style={{
+              fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+              fontWeight: '600',
+              marginBottom: '1rem',
+              color: 'white'
+            }}>
+              Need Immediate {service.title}?
+            </h2>
+            <p style={{ 
+              fontSize: 'clamp(1rem, 2vw, 1.125rem)',
+              marginBottom: '2rem',
+              maxWidth: '700px',
+              margin: '0 auto 2rem',
+              opacity: '0.95'
+            }}>
+              Our expert technicians are ready to help. Contact us now for fast and reliable service.
+            </p>
+            <div style={{
+              display: 'flex',
+              gap: '1rem',
+              justifyContent: 'center',
+              flexWrap: 'wrap'
+            }}>
+              <button 
+                onClick={() => openWhatsApp(service.title)}
+                style={{
+                  background: 'white',
+                  color: 'var(--brand-purple)',
+                  border: 'none',
+                  borderRadius: '9999px',
+                  padding: '14px 28px',
+                  fontFamily: 'system-ui, sans-serif',
+                  fontWeight: '600',
+                  fontSize: '1rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  minHeight: '48px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}
+                onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
+                onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+              >
+                <MessageCircle size={20} />
+                WhatsApp Us Now
+              </button>
+              <a 
+                href={`tel:${contactInfo.phone}`}
+                style={{
+                  background: 'transparent',
+                  color: 'white',
+                  border: '2px solid white',
+                  borderRadius: '9999px',
+                  padding: '14px 28px',
+                  fontFamily: 'system-ui, sans-serif',
+                  fontWeight: '600',
+                  fontSize: '1rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  minHeight: '48px',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.background = 'white';
+                  e.target.style.color = 'var(--brand-purple)';
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.background = 'transparent';
+                  e.target.style.color = 'white';
+                }}
+              >
+                <Phone size={20} />
+                Call: {contactInfo.phone}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default ServicePage;
