@@ -1,16 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { services, whyChooseUs } from '../mock';
 import { contactInfo } from '../mock';
 import * as Icons from 'lucide-react';
-import LeadForm from '../components/LeadForm';
+import LeadFormModal from '../components/LeadFormModal';
 import { ArrowRight, Star, CheckCircle2 } from 'lucide-react';
 
 const Home = () => {
-  const openWhatsApp = () => {
-    const message = encodeURIComponent('Hi, I need home appliance repair service in Bengaluru. Please contact me.');
-    window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`, '_blank');
-  };
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <div>
