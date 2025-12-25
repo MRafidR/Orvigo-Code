@@ -30,20 +30,13 @@ const LeadFormModal = ({ isOpen, onClose, serviceType = 'General Inquiry', prefi
       const result = await submitLeadForm(formData);
       setSubmitStatus({ type: 'success', message: result.message });
       
-      // Close modal after 2 seconds on success
+      // Navigate to thank you page with form data
       setTimeout(() => {
         onClose();
-        setFormData({
-          name: '',
-          phone: '',
-          appliance: serviceType,
-          problem: ''
-        });
-        setSubmitStatus(null);
-      }, 2000);
+        navigate('/thank-you', { state: { formData } });
+      }, 1000);
     } catch (error) {
       setSubmitStatus({ type: 'error', message: 'Something went wrong. Please try again.' });
-    } finally {
       setIsSubmitting(false);
     }
   };
