@@ -178,7 +178,35 @@ export const submitLeadForm = async (formData) => {
   await new Promise(resolve => setTimeout(resolve, 1000));
   
   console.log('Form submitted (MOCK):', formData);
-  console.log('Will send to:', contactInfo.whatsapp, contactInfo.email);
+  
+  // Format message for WhatsApp
+  const whatsappMessage = encodeURIComponent(
+    `🔧 New Service Request - Orvigo\n\n` +
+    `Name: ${formData.name}\n` +
+    `Phone: ${formData.phone}\n` +
+    `Appliance: ${formData.appliance}\n` +
+    `Problem: ${formData.problem || 'Not specified'}\n` +
+    `Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}\n\n` +
+    `Please contact the customer immediately.`
+  );
+  
+  // Open WhatsApp with pre-filled message (in real implementation)
+  console.log('WhatsApp URL:', `https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`);
+  
+  // In production, this would also send email to orvigoblr@gmail.com
+  console.log('Email would be sent to:', contactInfo.email);
+  console.log('Email subject:', `New Service Request - ${formData.appliance} Repair`);
+  console.log('Email body:', {
+    name: formData.name,
+    phone: formData.phone,
+    appliance: formData.appliance,
+    problem: formData.problem,
+    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  });
+  
+  // Send WhatsApp notification (mock - in production this would be done via backend)
+  // Uncomment the line below to actually open WhatsApp during testing
+  // window.open(`https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`, '_blank');
   
   return {
     success: true,
