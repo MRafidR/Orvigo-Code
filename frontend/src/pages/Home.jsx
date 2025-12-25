@@ -403,6 +403,13 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Lead Form Modal */}
+      <LeadFormModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        serviceType="General Inquiry"
+      />
     </div>
   );
 };
