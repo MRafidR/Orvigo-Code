@@ -61,11 +61,11 @@ const ServicePage = ({ serviceKey, heroImage }) => {
             flexWrap: 'wrap'
           }}>
             <button 
-              onClick={() => openWhatsApp(service.title)} 
+              onClick={() => openLeadForm()} 
               className="btn-primary"
             >
-              <MessageCircle size={20} />
-              Book on WhatsApp
+              <Icons.Calendar size={20} />
+              Book Now
             </button>
             <a href={`tel:${contactInfo.phone}`} className="btn-secondary">
               <Phone size={20} />
