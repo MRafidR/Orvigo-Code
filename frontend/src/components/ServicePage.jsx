@@ -314,7 +314,7 @@ const ServicePage = ({ serviceKey, heroImage }) => {
               flexWrap: 'wrap'
             }}>
               <button 
-                onClick={() => openWhatsApp(service.title)}
+                onClick={() => openLeadForm()}
                 style={{
                   background: 'white',
                   color: 'var(--brand-purple)',
@@ -334,8 +334,8 @@ const ServicePage = ({ serviceKey, heroImage }) => {
                 onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
                 onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
               >
-                <MessageCircle size={20} />
-                WhatsApp Us Now
+                <Icons.Calendar size={20} />
+                Book Now
               </button>
               <a 
                 href={`tel:${contactInfo.phone}`}
