@@ -396,8 +396,8 @@ const Home = () => {
             }}>
               5-star customer satisfaction • Thousands of homes served • Genuine spare parts • Service warranty
             </p>
-            <button onClick={openWhatsApp} className="btn-purple" style={{ fontSize: '1.1rem' }}>
-              <Icons.MessageCircle size={22} />
+            <button onClick={() => setIsModalOpen(true)} className="btn-purple" style={{ fontSize: '1.1rem' }}>
+              <Icons.Calendar size={22} />
               Book Your Repair Now
             </button>
           </div>
