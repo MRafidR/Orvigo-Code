@@ -92,7 +92,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
           }}>
             <img 
               src={heroImage}
-              alt={service.title}
+              alt={`${h1Text} - Professional technician servicing appliance at home`}
               style={{
                 width: '100%',
                 height: '100%',
