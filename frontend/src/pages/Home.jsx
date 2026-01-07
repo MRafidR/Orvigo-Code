@@ -269,7 +269,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              How It Works
+              How Orvigo Works?
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Simple 4-step process to get your appliance fixed
