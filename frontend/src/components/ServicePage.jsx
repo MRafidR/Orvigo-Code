@@ -49,7 +49,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
           </div>
 
           <h1 className="heading-1" style={{ marginBottom: '0.75rem' }}>
-            {service.title}
+            {h1Text}
           </h1>
           
           <p className="body-large" style={{ 
