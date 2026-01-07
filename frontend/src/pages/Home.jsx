@@ -126,7 +126,7 @@ const Home = () => {
                   }}>
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} service in Bengaluru - Professional appliance repair`}
                       style={{
                         width: '100%',
                         height: '100%',
