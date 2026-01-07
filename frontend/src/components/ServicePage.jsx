@@ -108,7 +108,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Common Problems We Fix
+              {h2ProblemsText}
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Expert solutions for all {service.title.toLowerCase()} issues
