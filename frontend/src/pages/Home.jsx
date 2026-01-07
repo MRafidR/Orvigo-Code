@@ -97,7 +97,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Our Expert Repair Services
+              Explore Our Repair Services
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Professional home appliance repairs across Bengaluru
