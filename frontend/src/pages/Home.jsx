@@ -38,7 +38,7 @@ const Home = () => {
           </div>
 
           <h1 className="heading-1" style={{ marginBottom: '1rem' }}>
-            30-Minute Home Appliance Repair in Bengaluru
+            Professional Home Appliance Repair Services at Your Doorstep
           </h1>
           
           <p className="body-large" style={{ 
