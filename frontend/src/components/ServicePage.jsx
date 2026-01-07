@@ -181,7 +181,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Why Choose Our {service.title} Service?
+              {h2ServicesText}
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Professional and reliable service you can trust
