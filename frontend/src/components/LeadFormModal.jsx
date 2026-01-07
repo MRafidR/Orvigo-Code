@@ -204,6 +204,9 @@ const LeadFormModal = ({ isOpen, onClose, serviceType = 'General Inquiry', prefi
               onFocus={(e) => e.target.style.borderColor = 'var(--brand-purple)'}
               onBlur={(e) => e.target.style.borderColor = 'var(--border-light)'}
             >
+              {formData.appliance && !['AC', 'Geyser', 'Refrigerator', 'Washing Machine', 'Water Purifier', 'Other'].includes(formData.appliance) && (
+                <option value={formData.appliance}>{formData.appliance}</option>
+              )}
               <option value="AC">Air Conditioner (AC)</option>
               <option value="Geyser">Geyser / Water Heater</option>
               <option value="Refrigerator">Refrigerator</option>

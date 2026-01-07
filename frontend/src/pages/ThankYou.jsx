@@ -1,12 +1,20 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { CheckCircle2, Phone, MessageCircle, Home } from 'lucide-react';
-import { contactInfo } from '../mock';
+import { contactInfo, buildWhatsAppMessage } from '../mock';
 
 const ThankYou = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const formData = location.state?.formData || {};
+
+  const whatsappMessage = buildWhatsAppMessage(formData);
+   
+ window.open(`https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`, '_blank');
+  // setTimeout(() => {
+  //   console.log('test');
+  //   window.open(`https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`);
+  // },5500);
 
   useEffect(() => {
     // Redirect to home if no form data (direct access)
@@ -15,6 +23,8 @@ const ThankYou = () => {
         navigate('/');
       }, 3000);
       return () => clearTimeout(timer);
+    } else {
+       
     }
   }, [location.state, navigate]);
 

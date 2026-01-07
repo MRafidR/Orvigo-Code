@@ -4,7 +4,7 @@ import * as Icons from 'lucide-react';
 import LeadFormModal from '../components/LeadFormModal';
 import { Phone, CheckCircle2 } from 'lucide-react';
 
-const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
+const ServicePage = ({ serviceKey, heroImage }) => {
   const service = serviceDetails[serviceKey];
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProblem, setSelectedProblem] = useState('');
@@ -15,11 +15,6 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
   };
 
   if (!service) return <div>Service not found</div>;
-  
-  // Use SEO headings if provided, otherwise fall back to defaults
-  const h1Text = seoHeadings.h1 || service.title;
-  const h2ProblemsText = seoHeadings.h2Problems || 'Common Problems We Fix';
-  const h2ServicesText = seoHeadings.h2Services || `Why Choose Our ${service.title} Service?`;
 
   return (
     <div>
@@ -49,7 +44,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
           </div>
 
           <h1 className="heading-1" style={{ marginBottom: '0.75rem' }}>
-            {h1Text}
+            {service.title}
           </h1>
           
           <p className="body-large" style={{ 
@@ -91,7 +86,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
           }}>
             <img 
               src={heroImage}
-              alt={`${h1Text} - Professional technician servicing appliance at home`}
+              alt={service.title}
               style={{
                 width: '100%',
                 height: '100%',
@@ -107,7 +102,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              {h2ProblemsText}
+              Common Problems We Fix
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Expert solutions for all {service.title.toLowerCase()} issues
@@ -176,69 +171,12 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         </div>
       </section>
 
-      {/* Brands We Service - Only for AC Repair */}
-      {service.brands && seoHeadings.h2Brands && (
-        <section className="section-spacing" style={{ background: 'var(--bg-page)' }}>
-          <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-                {seoHeadings.h2Brands}
-              </h2>
-              <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
-                We service all major AC brands with genuine parts
-              </p>
-            </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-              gap: '1.5rem',
-              maxWidth: '1000px',
-              margin: '0 auto'
-            }}>
-              {service.brands.map((brand, index) => (
-                <div
-                  key={index}
-                  style={{
-                    background: 'var(--bg-card)',
-                    padding: '1.5rem',
-                    borderRadius: '12px',
-                    border: '1px solid var(--border-light)',
-                    textAlign: 'center',
-                    transition: 'all 0.2s ease',
-                    cursor: 'pointer'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
-                    e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = 'none';
-                    e.currentTarget.style.borderColor = 'var(--border-light)';
-                  }}
-                >
-                  <span style={{
-                    fontSize: '1.1rem',
-                    fontWeight: '600',
-                    color: 'var(--text-primary)'
-                  }}>
-                    {brand}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Why Choose Us for This Service */}
       <section className="section-spacing" style={{ background: 'var(--bg-section)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              {h2ServicesText}
+              Why Choose Our {service.title} Service?
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Professional and reliable service you can trust

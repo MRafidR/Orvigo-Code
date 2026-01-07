@@ -1,9 +1,16 @@
 // Mock data for Orvigo Home Services
+import AcRepairImage from './media/Orvigo AC repair.webp'
+import GeyserRepair from './media/Orvigo Geyser Repair.webp';
+import RefrigeratorRepair from './media/Orvigo Refrigerator Repair.webp';
+import WashingMachineRepair from './media/Orvigo Washing Machine Repair.webp';
+import WaterPurifierRepair from './media/Orvigo Water Purifier Repair.webp';
+
+
 
 export const contactInfo = {
-  whatsapp: '+919697697989',
+  whatsapp: '+916364645682',
   email: 'orvigoblr@gmail.com',
-  phone: '+919697697989'
+  phone: '+916364645682'
 };
 
 export const services = [
@@ -11,7 +18,7 @@ export const services = [
     id: 'ac-repair',
     title: 'AC Repair',
     icon: 'Wind',
-    image: 'https://images.pexels.com/photos/33958627/pexels-photo-33958627.jpeg',
+    image: `${AcRepairImage}`,
     description: 'Expert AC repair and maintenance services',
     path: '/ac-repair'
   },
@@ -19,7 +26,7 @@ export const services = [
     id: 'geyser-repair',
     title: 'Geyser Repair',
     icon: 'Droplets',
-    image: 'https://images.pexels.com/photos/8142983/pexels-photo-8142983.jpeg',
+    image: `${GeyserRepair}`,
     description: 'Fast and reliable geyser repair solutions',
     path: '/geyser-repair'
   },
@@ -27,7 +34,7 @@ export const services = [
     id: 'refrigerator-repair',
     title: 'Refrigerator Repair',
     icon: 'Refrigerator',
-    image: 'https://images.pexels.com/photos/2343467/pexels-photo-2343467.jpeg',
+    image: `${RefrigeratorRepair}`,
     description: 'Complete refrigerator repair services',
     path: '/refrigerator-repair'
   },
@@ -35,7 +42,7 @@ export const services = [
     id: 'washing-machine-repair',
     title: 'Washing Machine Repair',
     icon: 'Shirt',
-    image: 'https://images.pexels.com/photos/35149469/pexels-photo-35149469.jpeg',
+    image: `${WashingMachineRepair}`,
     description: 'Professional washing machine repairs',
     path: '/washing-machine-repair'
   },
@@ -43,7 +50,7 @@ export const services = [
     id: 'water-purifier-repair',
     title: 'Water Purifier Repair',
     icon: 'Filter',
-    image: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg',
+    image: `${WaterPurifierRepair}`,
     description: 'Water purifier service and maintenance',
     path: '/water-purifier-repair'
   },
@@ -108,8 +115,7 @@ export const serviceDetails = {
       { icon: 'Wind', text: 'Gas refill issues' },
       { icon: 'AlertCircle', text: 'Bad smell from AC' },
       { icon: 'Volume2', text: 'Noise problem' }
-    ],
-    brands: ['LG', 'Samsung', 'Daikin', 'Voltas', 'Hitachi', 'Blue Star', 'Carrier', 'Godrej', 'Whirlpool', 'Lloyd', 'O General', 'Panasonic']
+    ]
   },
   'geyser-repair': {
     title: 'Geyser Repair in Bengaluru',
@@ -173,15 +179,8 @@ export const serviceDetails = {
   }
 };
 
-// Mock form submission
-export const submitLeadForm = async (formData) => {
-  // Simulate API call
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  
-  console.log('Form submitted (MOCK):', formData);
-  
-  // Format message for WhatsApp
-  const whatsappMessage = encodeURIComponent(
+export const buildWhatsAppMessage = (formData) => {
+  return encodeURIComponent(
     `🔧 New Service Request - Orvigo\n\n` +
     `Name: ${formData.name}\n` +
     `Phone: ${formData.phone}\n` +
@@ -190,11 +189,61 @@ export const submitLeadForm = async (formData) => {
     `Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}\n\n` +
     `Please contact the customer immediately.`
   );
-  
-  // Open WhatsApp with pre-filled message (in real implementation)
-  console.log('WhatsApp URL:', `https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`);
-  
-  // In production, this would also send email to orvigoblr@gmail.com
+};
+
+
+// Mock form submission
+export const submitLeadForm = async (formData) => {
+  // 🔹 Google Sheets Apps Script Webhook
+  const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyYJ978tUbIt2XM7Lk0FAAbribM6vGPwDRZ22N29RfIeQ-Z5kUfHnGDYjUIcD9VsuYG/exec";
+
+  // ----------------------
+  // 1. Simulate API delay (KEEPING EXISTING LOGIC)
+  // ----------------------
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
+  console.log('Form submitted (MOCK):', formData);
+
+  // ----------------------
+  // 2. Save to Google Sheet (NEW)
+  // ----------------------
+  try {
+    const sheetRes = await fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        name: formData.name,
+        phone: formData.phone,
+        appliance: formData.appliance,
+        problem: formData.problem || "Not specified"
+      })
+    });
+
+    const sheetResult = await sheetRes.json();
+
+    if (!sheetResult.success) {
+      console.error("Google Sheet error:", sheetResult);
+    } else {
+      console.log("Saved to Google Sheet successfully");
+    }
+  } catch (err) {
+    console.error("Failed to save to Google Sheet:", err);
+    // ❗ Intentionally NOT throwing — WhatsApp flow should still work
+  }
+
+  // ----------------------
+  // 3. WhatsApp Message (KEEPING EXISTING LOGIC)
+  // ----------------------
+  const whatsappMessage = buildWhatsAppMessage(formData);
+
+  const whatsappUrl = `https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`;
+
+
+  // Uncomment when you want auto-open
+  window.open(whatsappUrl, '_blank');
+
+  // ----------------------
+  // 4. Email logs (KEEPING EXISTING LOGIC)
+  // ----------------------
   console.log('Email would be sent to:', contactInfo.email);
   console.log('Email subject:', `New Service Request - ${formData.appliance} Repair`);
   console.log('Email body:', {
@@ -204,11 +253,10 @@ export const submitLeadForm = async (formData) => {
     problem: formData.problem,
     timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
   });
-  
-  // Send WhatsApp notification (mock - in production this would be done via backend)
-  // Uncomment the line below to actually open WhatsApp during testing
-  // window.open(`https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`, '_blank');
-  
+
+  // ----------------------
+  // 5. Final response (UNCHANGED)
+  // ----------------------
   return {
     success: true,
     message: 'Your request has been received! Our team will contact you shortly.'

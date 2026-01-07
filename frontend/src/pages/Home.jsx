@@ -4,7 +4,6 @@ import { services, whyChooseUs } from '../mock';
 import { contactInfo } from '../mock';
 import * as Icons from 'lucide-react';
 import LeadFormModal from '../components/LeadFormModal';
-import SEO from '../components/SEO';
 import { ArrowRight, Star, CheckCircle2 } from 'lucide-react';
 
 const Home = () => {
@@ -12,11 +11,6 @@ const Home = () => {
 
   return (
     <div>
-      <SEO 
-        title="Best Home Appliance Repair Service Near Me | Orvigo"
-        description="Expert doorstep appliance repair services for AC, fridge, geyser & more. Affordable pricing, certified technicians & same-day visits. Book Orvigo now!"
-        canonical="/"
-      />
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container" style={{ maxWidth: '900px' }}>
@@ -38,7 +32,7 @@ const Home = () => {
           </div>
 
           <h1 className="heading-1" style={{ marginBottom: '1rem' }}>
-            Professional Home Appliance Repair Services at Your Doorstep
+            30-Minute Home Appliance Repair in Bengaluru
           </h1>
           
           <p className="body-large" style={{ 
@@ -97,7 +91,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Explore Our Repair Services
+              Our Expert Repair Services
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Professional home appliance repairs across Bengaluru
@@ -126,7 +120,7 @@ const Home = () => {
                   }}>
                     <img
                       src={service.image}
-                      alt={`${service.title} service in Bengaluru - Professional appliance repair`}
+                      alt={service.title}
                       style={{
                         width: '100%',
                         height: '100%',
@@ -195,7 +189,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Why Choose Orvigo for Your Home Repairs?
+              Why Choose Orvigo?
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Trusted by thousands of homes across Bengaluru
@@ -269,7 +263,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              How Orvigo Works?
+              How It Works
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Simple 4-step process to get your appliance fixed
