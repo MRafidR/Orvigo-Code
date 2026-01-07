@@ -1,13 +1,26 @@
 import React from 'react';
 import ServicePage from '../components/ServicePage';
-import WashingMachineRepairImage from '../media/Orvigo Washing Machine Repair.webp'
+import SEO from '../components/SEO';
+import WashingMachineRepairImage from '../media/Orvigo washing machine.webp'
 
 const WashingMachineRepair = () => {
   return (
-    <ServicePage 
-      serviceKey="washing-machine-repair"
-      heroImage={WashingMachineRepairImage}
-    />
+    <>
+      <SEO 
+        title="Washing Machine Repair Service at Home | Orvigo"
+        description="Reliable washing machine repair service for top load, front load & semi-automatic. Professional doorstep repair with 100% satisfaction. Book online!"
+        canonical="/washing-machine-repair"
+      />
+      <ServicePage 
+        serviceKey="washing-machine-repair"
+        heroImage={WashingMachineRepairImage}
+        seoHeadings={{
+          h1: "Complete Washing Machine Repair & Service",
+          h2Problems: "Expert Fixes for Common Problems",
+          h2Services: "Our Washing Machine Service Expertise"
+        }}
+      />
+    </>
   );
 };
 
