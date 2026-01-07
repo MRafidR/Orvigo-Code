@@ -128,7 +128,8 @@ export const serviceDetails = {
       { icon: 'Zap', text: 'Tripping power' },
       { icon: 'Flame', text: 'Heating element issue' },
       { icon: 'Thermometer', text: 'Temperature problem' }
-    ]
+    ],
+    brands: ['Bajaj', 'Racold', 'AO Smith', 'Havells', 'V-Guard', 'Crompton', 'Orient', 'Usha', 'Venus', 'Hindware']
   },
   'refrigerator-repair': {
     title: 'Refrigerator Repair in Bengaluru',
@@ -140,7 +141,8 @@ export const serviceDetails = {
       { icon: 'Settings', text: 'Compressor issue' },
       { icon: 'Volume2', text: 'Unusual noise' },
       { icon: 'AlertCircle', text: 'Door not closing' }
-    ]
+    ],
+    brands: ['LG', 'Samsung', 'Whirlpool', 'Godrej', 'Haier', 'Bosch', 'IFB', 'Panasonic', 'Hitachi', 'Voltas']
   },
   'washing-machine-repair': {
     title: 'Washing Machine Repair in Bengaluru',
@@ -152,7 +154,8 @@ export const serviceDetails = {
       { icon: 'Lock', text: 'Door not opening' },
       { icon: 'AlertCircle', text: 'Error codes' },
       { icon: 'Power', text: 'Not starting' }
-    ]
+    ],
+    brands: ['LG', 'Samsung', 'Whirlpool', 'Bosch', 'IFB', 'Godrej', 'Haier', 'Panasonic', 'Videocon', 'Onida']
   },
   'water-purifier-repair': {
     title: 'Water Purifier Repair in Bengaluru',
@@ -164,7 +167,8 @@ export const serviceDetails = {
       { icon: 'Droplets', text: 'Leakage issue' },
       { icon: 'TrendingDown', text: 'Low water flow' },
       { icon: 'Power', text: 'Not working' }
-    ]
+    ],
+    brands: ['Kent', 'Aquaguard', 'Pureit', 'Livpure', 'Blue Star', 'Havells', 'AO Smith', 'LG', 'Philips', 'Tata Swach']
   },
   'other-appliances': {
     title: 'Other Appliance Repair in Bengaluru',
@@ -176,7 +180,8 @@ export const serviceDetails = {
       { icon: 'Sparkles', text: 'Dishwasher repair' },
       { icon: 'Wind', text: 'Fan repair' },
       { icon: 'Lightbulb', text: 'Other appliances' }
-    ]
+    ],
+    brands: ['Samsung', 'LG', 'IFB', 'Bosch', 'Whirlpool', 'Bajaj', 'Philips', 'Prestige', 'Pigeon', 'Havells']
   }
 };
 
