@@ -1,7 +1,7 @@
 import React from 'react';
 import ServicePage from '../components/ServicePage';
 import SEO from '../components/SEO';
-import WaterPurifierRepairImage from '../media/Orvigo water purifier repair.webp'
+import WaterPurifierRepairImage from '../media/Orvigo Water Purifier Repair.webp'
 
 const WaterPurifierRepair = () => {
   return (

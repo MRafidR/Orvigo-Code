@@ -1,7 +1,7 @@
 import React from 'react';
 import ServicePage from '../components/ServicePage';
 import SEO from '../components/SEO';
-import OtherAppliancesImage from '../media/orvigo microwave repair.webp'
+import OtherAppliancesImage from '../media/Orvigo Technician.webp'
 
 const OtherAppliances = () => {
   return (

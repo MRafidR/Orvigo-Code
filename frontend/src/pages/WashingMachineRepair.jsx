@@ -1,7 +1,7 @@
 import React from 'react';
 import ServicePage from '../components/ServicePage';
 import SEO from '../components/SEO';
-import WashingMachineRepairImage from '../media/Orvigo washing machine.webp'
+import WashingMachineRepairImage from '../media/Orvigo Washing Machine Repair.webp'
 
 const WashingMachineRepair = () => {
   return (
