@@ -4,6 +4,7 @@ import { services, whyChooseUs } from '../mock';
 import { contactInfo } from '../mock';
 import * as Icons from 'lucide-react';
 import LeadFormModal from '../components/LeadFormModal';
+import SEO from '../components/SEO';
 import { ArrowRight, Star, CheckCircle2 } from 'lucide-react';
 
 const Home = () => {
@@ -11,6 +12,11 @@ const Home = () => {
 
   return (
     <div>
+      <SEO 
+        title="Best Home Appliance Repair Service Near Me | Orvigo"
+        description="Expert doorstep appliance repair services for AC, fridge, geyser & more. Affordable pricing, certified technicians & same-day visits. Book Orvigo now!"
+        canonical="/"
+      />
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container" style={{ maxWidth: '900px' }}>
