@@ -195,7 +195,7 @@ const Home = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
-              Why Choose Orvigo?
+              Why Choose Orvigo for Your Home Repairs?
             </h2>
             <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
               Trusted by thousands of homes across Bengaluru
