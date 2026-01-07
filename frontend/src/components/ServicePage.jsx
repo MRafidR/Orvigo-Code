@@ -177,7 +177,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         </div>
       </section>
 
-      {/* Brands We Service - Only for AC Repair */}
+      {/* Brands We Service - For all services with brands */}
       {service.brands && h2BrandsText && (
         <section className="section-spacing" style={{ background: 'var(--bg-page)' }}>
           <div className="container">
@@ -186,49 +186,100 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                 {h2BrandsText}
               </h2>
               <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
-                We service all major AC brands with genuine parts
+                We service all major brands with genuine parts and expert technicians
               </p>
             </div>
 
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
               gap: '1.5rem',
               maxWidth: '1000px',
               margin: '0 auto'
             }}>
-              {service.brands.map((brand, index) => (
-                <div
-                  key={index}
-                  style={{
-                    background: 'var(--bg-card)',
-                    padding: '1.5rem',
-                    borderRadius: '12px',
-                    border: '1px solid var(--border-light)',
-                    textAlign: 'center',
-                    transition: 'all 0.2s ease',
-                    cursor: 'pointer'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
-                    e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = 'none';
-                    e.currentTarget.style.borderColor = 'var(--border-light)';
-                  }}
-                >
-                  <span style={{
-                    fontSize: '1.1rem',
-                    fontWeight: '600',
-                    color: 'var(--text-primary)'
-                  }}>
-                    {brand}
-                  </span>
-                </div>
-              ))}
+              {service.brands.map((brand, index) => {
+                // Generate a consistent color for each brand based on its index
+                const colors = [
+                  { bg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)', text: '#fff' },
+                  { bg: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)', text: '#333' },
+                  { bg: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)', text: '#333' },
+                  { bg: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)', text: '#333' },
+                  { bg: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)', text: '#333' }
+                ];
+                const colorScheme = colors[index % colors.length];
+                const firstLetter = brand.charAt(0).toUpperCase();
+                
+                return (
+                  <div
+                    key={index}
+                    style={{
+                      background: 'var(--bg-card)',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border-light)',
+                      overflow: 'hidden',
+                      transition: 'all 0.3s ease',
+                      cursor: 'pointer',
+                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = 'translateY(-6px)';
+                      e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                      e.currentTarget.style.borderColor = 'var(--brand-purple)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = 'translateY(0)';
+                      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
+                      e.currentTarget.style.borderColor = 'var(--border-light)';
+                    }}
+                  >
+                    {/* Brand Logo (First Letter) */}
+                    <div style={{
+                      background: colorScheme.bg,
+                      height: '80px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '2.5rem',
+                      fontWeight: '700',
+                      color: colorScheme.text,
+                      textShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+                    }}>
+                      {firstLetter}
+                    </div>
+                    
+                    {/* Brand Name */}
+                    <div style={{
+                      padding: '1rem',
+                      textAlign: 'center',
+                      background: 'var(--bg-card)'
+                    }}>
+                      <span style={{
+                        fontSize: '1.05rem',
+                        fontWeight: '600',
+                        color: 'var(--text-primary)',
+                        display: 'block'
+                      }}>
+                        {brand}
+                      </span>
+                      <span style={{
+                        fontSize: '0.75rem',
+                        color: 'var(--text-muted)',
+                        display: 'block',
+                        marginTop: '0.25rem'
+                      }}>
+                        Authorized Service
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
             </div>
           </div>
         </section>
