@@ -17,35 +17,81 @@ const Home = () => {
         description="Expert doorstep appliance repair services for AC, fridge, geyser & more. Affordable pricing, certified technicians & same-day visits. Book Orvigo now!"
         canonical="/"
       />
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="container" style={{ maxWidth: '900px' }}>
+      {/* Hero Section with Video Background */}
+      <section style={{
+        position: 'relative',
+        minHeight: '90vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: '8rem 1.5rem 4rem',
+        overflow: 'hidden'
+      }}>
+        {/* Video Background */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0
+          }}
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dark Overlay for Text Readability */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6))',
+          zIndex: 1
+        }} />
+
+        {/* Hero Content */}
+        <div className="container" style={{ maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
-            background: 'var(--brand-purple-wash)',
+            background: 'rgba(139, 92, 246, 0.9)',
             border: '1px solid var(--brand-purple)',
             borderRadius: '9999px',
             padding: '0.5rem 1rem',
             marginBottom: '1.5rem',
             fontSize: '0.9rem',
-            color: 'var(--brand-purple)',
-            fontWeight: '500'
+            color: 'white',
+            fontWeight: '500',
+            backdropFilter: 'blur(10px)'
           }}>
-            <Star size={16} fill="var(--brand-purple)" />
+            <Star size={16} fill="white" />
             Trusted by 10,000+ Happy Customers in Bengaluru
           </div>
 
-          <h1 className="heading-1" style={{ marginBottom: '1rem' }}>
+          <h1 className="heading-1" style={{ 
+            marginBottom: '1rem',
+            color: 'white',
+            textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)'
+          }}>
             Professional Home Appliance Repair Services at Your Doorstep
           </h1>
           
           <p className="body-large" style={{ 
-            color: 'var(--text-secondary)',
+            color: 'white',
             marginBottom: '2rem',
             maxWidth: '700px',
-            margin: '0 auto 2rem'
+            margin: '0 auto 2rem',
+            textShadow: '0 1px 5px rgba(0, 0, 0, 0.5)'
           }}>
             AC • Geyser • Refrigerator • Washing Machine • Water Purifier • All Appliances
           </p>
@@ -61,7 +107,10 @@ const Home = () => {
               <Icons.Calendar size={20} />
               Book Now
             </button>
-            <a href={`tel:${contactInfo.phone}`} className="btn-secondary">
+            <a href={`tel:${contactInfo.phone}`} className="btn-secondary" style={{
+              background: 'rgba(255, 255, 255, 0.9)',
+              backdropFilter: 'blur(10px)'
+            }}>
               <Icons.Phone size={20} />
               Call Now
             </a>
