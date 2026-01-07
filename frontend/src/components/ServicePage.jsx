@@ -279,8 +279,6 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                 );
               })}
             </div>
-
-            </div>
           </div>
         </section>
       )}
