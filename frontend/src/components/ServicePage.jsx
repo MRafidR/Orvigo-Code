@@ -177,6 +177,63 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
         </div>
       </section>
 
+      {/* Brands We Service - Only for AC Repair */}
+      {service.brands && h2BrandsText && (
+        <section className="section-spacing" style={{ background: 'var(--bg-page)' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+              <h2 className="heading-2" style={{ marginBottom: '0.75rem' }}>
+                {h2BrandsText}
+              </h2>
+              <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+                We service all major AC brands with genuine parts
+              </p>
+            </div>
+
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: '1.5rem',
+              maxWidth: '1000px',
+              margin: '0 auto'
+            }}>
+              {service.brands.map((brand, index) => (
+                <div
+                  key={index}
+                  style={{
+                    background: 'var(--bg-card)',
+                    padding: '1.5rem',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border-light)',
+                    textAlign: 'center',
+                    transition: 'all 0.2s ease',
+                    cursor: 'pointer'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                    e.currentTarget.style.borderColor = 'var(--accent-primary)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                    e.currentTarget.style.borderColor = 'var(--border-light)';
+                  }}
+                >
+                  <span style={{
+                    fontSize: '1.1rem',
+                    fontWeight: '600',
+                    color: 'var(--text-primary)'
+                  }}>
+                    {brand}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Why Choose Us for This Service */}
       <section className="section-spacing" style={{ background: 'var(--bg-section)' }}>
         <div className="container">
