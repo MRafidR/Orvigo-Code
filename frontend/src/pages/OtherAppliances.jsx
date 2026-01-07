@@ -17,7 +17,8 @@ const OtherAppliances = () => {
         seoHeadings={{
           h1: "Professional Home Appliance Repair Services",
           h2Problems: "All Appliance Issues We Fix",
-          h2Services: "Comprehensive Appliance Repair Solutions"
+          h2Services: "Comprehensive Appliance Repair Solutions",
+          h2Brands: "Appliance Brands We Service"
         }}
       />
     </>

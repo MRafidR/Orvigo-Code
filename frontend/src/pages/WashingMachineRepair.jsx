@@ -17,7 +17,8 @@ const WashingMachineRepair = () => {
         seoHeadings={{
           h1: "Complete Washing Machine Repair & Service",
           h2Problems: "Expert Fixes for Common Problems",
-          h2Services: "Our Washing Machine Service Expertise"
+          h2Services: "Our Washing Machine Service Expertise",
+          h2Brands: "Washing Machine Brands We Service"
         }}
       />
     </>

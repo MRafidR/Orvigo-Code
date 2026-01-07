@@ -17,7 +17,8 @@ const GeyserRepair = () => {
         seoHeadings={{
           h1: "Quick & Safe Geyser Repair Service Near You",
           h2Problems: "Troubleshooting Common Geyser Issues",
-          h2Services: "Types of Geysers We Repair"
+          h2Services: "Types of Geysers We Repair",
+          h2Brands: "Geyser Brands We Service"
         }}
       />
     </>

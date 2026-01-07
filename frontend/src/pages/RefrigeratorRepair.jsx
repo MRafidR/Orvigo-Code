@@ -17,7 +17,8 @@ const RefrigeratorRepair = () => {
         seoHeadings={{
           h1: "Reliable Refrigerator Repair Service at Your Doorstep",
           h2Problems: "Major Refrigerator Issues We Fix",
-          h2Services: "Fridge Repair Solutions for All Types"
+          h2Services: "Fridge Repair Solutions for All Types",
+          h2Brands: "Refrigerator Brands We Service"
         }}
       />
     </>

@@ -17,7 +17,8 @@ const WaterPurifierRepair = () => {
         seoHeadings={{
           h1: "RO Water Purifier Repair Service Near Me | Orvigo",
           h2Problems: "We Service All Major RO Brands",
-          h2Services: "Complete Water Purifier Solutions"
+          h2Services: "Complete Water Purifier Solutions",
+          h2Brands: "Water Purifier Brands We Service"
         }}
       />
     </>
