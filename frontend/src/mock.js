@@ -115,7 +115,8 @@ export const serviceDetails = {
       { icon: 'Wind', text: 'Gas refill issues' },
       { icon: 'AlertCircle', text: 'Bad smell from AC' },
       { icon: 'Volume2', text: 'Noise problem' }
-    ]
+    ],
+    brands: ['LG', 'Samsung', 'Daikin', 'Voltas', 'Hitachi', 'Blue Star', 'Carrier', 'Godrej', 'Whirlpool', 'Lloyd', 'O General', 'Panasonic']
   },
   'geyser-repair': {
     title: 'Geyser Repair in Bengaluru',
