@@ -123,19 +123,19 @@ const Home = () => {
             justifyContent: 'center',
             flexWrap: 'wrap',
             fontSize: '0.9rem',
-            color: 'var(--text-secondary)'
+            color: 'white'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle2 size={18} color="var(--accent-text)" />
-              <span>Verified Technicians</span>
+              <CheckCircle2 size={18} color="#8FEC78" />
+              <span style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.5)' }}>Verified Technicians</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle2 size={18} color="var(--accent-text)" />
-              <span>Transparent Pricing</span>
+              <CheckCircle2 size={18} color="#8FEC78" />
+              <span style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.5)' }}>Transparent Pricing</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle2 size={18} color="var(--accent-text)" />
-              <span>Service Warranty</span>
+              <CheckCircle2 size={18} color="#8FEC78" />
+              <span style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.5)' }}>Service Warranty</span>
             </div>
           </div>
         </div>
