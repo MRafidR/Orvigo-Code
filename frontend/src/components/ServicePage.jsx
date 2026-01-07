@@ -4,7 +4,7 @@ import * as Icons from 'lucide-react';
 import LeadFormModal from '../components/LeadFormModal';
 import { Phone, CheckCircle2 } from 'lucide-react';
 
-const ServicePage = ({ serviceKey, heroImage }) => {
+const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
   const service = serviceDetails[serviceKey];
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProblem, setSelectedProblem] = useState('');
@@ -15,6 +15,12 @@ const ServicePage = ({ serviceKey, heroImage }) => {
   };
 
   if (!service) return <div>Service not found</div>;
+
+  // Use SEO headings if provided, otherwise fall back to defaults
+  const h1Text = seoHeadings.h1 || service.title;
+  const h2ProblemsText = seoHeadings.h2Problems || 'Common Problems We Fix';
+  const h2ServicesText = seoHeadings.h2Services || `Why Choose Our ${service.title} Service?`;
+  const h2BrandsText = seoHeadings.h2Brands;
 
   return (
     <div>
