@@ -198,7 +198,6 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
               margin: '0 auto'
             }}>
               {service.brands.map((brand, index) => {
-                const [logoError, setLogoError] = React.useState(false);
                 const brandName = typeof brand === 'string' ? brand : brand.name;
                 const brandLogo = typeof brand === 'string' ? null : brand.logo;
                 const firstLetter = brandName.charAt(0).toUpperCase();
@@ -236,7 +235,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                       padding: '1rem',
                       position: 'relative'
                     }}>
-                      {brandLogo && !logoError ? (
+                      {brandLogo ? (
                         <img
                           src={brandLogo}
                           alt={`${brandName} logo`}
@@ -244,30 +243,35 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                             maxWidth: '100%',
                             maxHeight: '80px',
                             objectFit: 'contain',
-                            filter: 'grayscale(0%)',
                             transition: 'all 0.3s ease'
                           }}
-                          onError={() => setLogoError(true)}
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                            e.target.nextSibling.style.display = 'flex';
+                          }}
                           onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
                           onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
                         />
-                      ) : (
-                        <div style={{
-                          width: '70px',
-                          height: '70px',
-                          borderRadius: '12px',
-                          background: 'linear-gradient(135deg, var(--brand-purple), var(--accent-primary))',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '2rem',
-                          fontWeight: '700',
-                          color: 'white',
-                          textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'
-                        }}>
-                          {firstLetter}
-                        </div>
-                      )}
+                      ) : null}
+                      <div style={{
+                        width: '70px',
+                        height: '70px',
+                        borderRadius: '12px',
+                        background: 'linear-gradient(135deg, var(--brand-purple), var(--accent-primary))',
+                        display: brandLogo ? 'none' : 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '2rem',
+                        fontWeight: '700',
+                        color: 'white',
+                        textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
+                        position: brandLogo ? 'absolute' : 'relative',
+                        top: brandLogo ? '50%' : 'auto',
+                        left: brandLogo ? '50%' : 'auto',
+                        transform: brandLogo ? 'translate(-50%, -50%)' : 'none'
+                      }}>
+                        {firstLetter}
+                      </div>
                     </div>
                     
                     {/* Brand Name */}
