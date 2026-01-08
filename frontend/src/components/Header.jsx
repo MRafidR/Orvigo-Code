@@ -10,11 +10,11 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'AC Repair', path: '/ac-repair' },
-    { name: 'Geyser', path: '/geyser-repair' },
-    { name: 'Refrigerator', path: '/refrigerator-repair' },
-    { name: 'Washing Machine', path: '/washing-machine-repair' },
-    { name: 'Water Purifier', path: '/water-purifier-repair' }
+    { name: 'AC Repair', path: '/ac-repair-service' },
+    { name: 'Geyser', path: '/geyser-repair-service' },
+    { name: 'Refrigerator', path: '/refrigerator-repair-service' },
+    { name: 'Washing Machine', path: '/washing-machine-repair-service' },
+    { name: 'Water Purifier', path: '/water-purifier-repair-service' }
   ];
 
   return (
