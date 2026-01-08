@@ -58,11 +58,11 @@ const Footer = () => {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {[
-                { name: 'AC Repair', path: '/ac-repair' },
-                { name: 'Geyser Repair', path: '/geyser-repair' },
-                { name: 'Refrigerator Repair', path: '/refrigerator-repair' },
-                { name: 'Washing Machine Repair', path: '/washing-machine-repair' },
-                { name: 'Water Purifier Repair', path: '/water-purifier-repair' },
+                { name: 'AC Repair', path: '/ac-repair-service' },
+                { name: 'Geyser Repair', path: '/geyser-repair-service' },
+                { name: 'Refrigerator Repair', path: '/refrigerator-repair-service' },
+                { name: 'Washing Machine Repair', path: '/washing-machine-repair-service' },
+                { name: 'Water Purifier Repair', path: '/water-purifier-repair-service' },
                 { name: 'Other Appliances', path: '/other-appliances' }
               ].map((service) => (
                 <li key={service.path} style={{ marginBottom: '0.5rem' }}>
