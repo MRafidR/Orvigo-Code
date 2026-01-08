@@ -198,21 +198,10 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
               margin: '0 auto'
             }}>
               {service.brands.map((brand, index) => {
-                // Generate a consistent color for each brand based on its index
-                const colors = [
-                  { bg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)', text: '#fff' },
-                  { bg: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)', text: '#333' },
-                  { bg: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)', text: '#333' },
-                  { bg: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)', text: '#333' },
-                  { bg: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)', text: '#333' }
-                ];
-                const colorScheme = colors[index % colors.length];
-                const firstLetter = brand.charAt(0).toUpperCase();
+                const [logoError, setLogoError] = React.useState(false);
+                const brandName = typeof brand === 'string' ? brand : brand.name;
+                const brandLogo = typeof brand === 'string' ? null : brand.logo;
+                const firstLetter = brandName.charAt(0).toUpperCase();
                 
                 return (
                   <div
@@ -237,26 +226,56 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                       e.currentTarget.style.borderColor = 'var(--border-light)';
                     }}
                   >
-                    {/* Brand Logo (First Letter) */}
+                    {/* Brand Logo */}
                     <div style={{
-                      background: colorScheme.bg,
-                      height: '80px',
+                      background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
+                      height: '100px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: '2.5rem',
-                      fontWeight: '700',
-                      color: colorScheme.text,
-                      textShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+                      padding: '1rem',
+                      position: 'relative'
                     }}>
-                      {firstLetter}
+                      {brandLogo && !logoError ? (
+                        <img
+                          src={brandLogo}
+                          alt={`${brandName} logo`}
+                          style={{
+                            maxWidth: '100%',
+                            maxHeight: '80px',
+                            objectFit: 'contain',
+                            filter: 'grayscale(0%)',
+                            transition: 'all 0.3s ease'
+                          }}
+                          onError={() => setLogoError(true)}
+                          onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
+                          onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+                        />
+                      ) : (
+                        <div style={{
+                          width: '70px',
+                          height: '70px',
+                          borderRadius: '12px',
+                          background: 'linear-gradient(135deg, var(--brand-purple), var(--accent-primary))',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '2rem',
+                          fontWeight: '700',
+                          color: 'white',
+                          textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'
+                        }}>
+                          {firstLetter}
+                        </div>
+                      )}
                     </div>
                     
                     {/* Brand Name */}
                     <div style={{
                       padding: '1rem',
                       textAlign: 'center',
-                      background: 'var(--bg-card)'
+                      background: 'var(--bg-card)',
+                      borderTop: '1px solid var(--border-light)'
                     }}>
                       <span style={{
                         fontSize: '1.05rem',
@@ -264,7 +283,7 @@ const ServicePage = ({ serviceKey, heroImage, seoHeadings = {} }) => {
                         color: 'var(--text-primary)',
                         display: 'block'
                       }}>
-                        {brand}
+                        {brandName}
                       </span>
                       <span style={{
                         fontSize: '0.75rem',
