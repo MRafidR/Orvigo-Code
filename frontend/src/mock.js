@@ -20,7 +20,7 @@ export const services = [
     icon: 'Wind',
     image: `${AcRepairImage}`,
     description: 'Expert AC repair and maintenance services',
-    path: '/ac-repair'
+    path: '/ac-repair-service'
   },
   {
     id: 'geyser-repair',
@@ -28,7 +28,7 @@ export const services = [
     icon: 'Droplets',
     image: `${GeyserRepair}`,
     description: 'Fast and reliable geyser repair solutions',
-    path: '/geyser-repair'
+    path: '/geyser-repair-service'
   },
   {
     id: 'refrigerator-repair',
@@ -36,7 +36,7 @@ export const services = [
     icon: 'Refrigerator',
     image: `${RefrigeratorRepair}`,
     description: 'Complete refrigerator repair services',
-    path: '/refrigerator-repair'
+    path: '/refrigerator-repair-service'
   },
   {
     id: 'washing-machine-repair',
@@ -44,7 +44,7 @@ export const services = [
     icon: 'Shirt',
     image: `${WashingMachineRepair}`,
     description: 'Professional washing machine repairs',
-    path: '/washing-machine-repair'
+    path: '/washing-machine-repair-service'
   },
   {
     id: 'water-purifier-repair',
@@ -52,7 +52,7 @@ export const services = [
     icon: 'Filter',
     image: `${WaterPurifierRepair}`,
     description: 'Water purifier service and maintenance',
-    path: '/water-purifier-repair'
+    path: '/water-purifier-repair-service'
   },
   {
     id: 'other-appliances',
