@@ -116,7 +116,20 @@ export const serviceDetails = {
       { icon: 'AlertCircle', text: 'Bad smell from AC' },
       { icon: 'Volume2', text: 'Noise problem' }
     ],
-    brands: ['LG', 'Samsung', 'Daikin', 'Voltas', 'Hitachi', 'Blue Star', 'Carrier', 'Godrej', 'Whirlpool', 'Lloyd', 'O General', 'Panasonic']
+    brands: [
+      { name: 'LG', logo: 'https://logo.clearbit.com/lg.com' },
+      { name: 'Samsung', logo: 'https://logo.clearbit.com/samsung.com' },
+      { name: 'Daikin', logo: 'https://logo.clearbit.com/daikin.com' },
+      { name: 'Voltas', logo: 'https://logo.clearbit.com/voltas.com' },
+      { name: 'Hitachi', logo: 'https://logo.clearbit.com/hitachi.com' },
+      { name: 'Blue Star', logo: 'https://logo.clearbit.com/bluestarindia.com' },
+      { name: 'Carrier', logo: 'https://logo.clearbit.com/carrier.com' },
+      { name: 'Godrej', logo: 'https://logo.clearbit.com/godrej.com' },
+      { name: 'Whirlpool', logo: 'https://logo.clearbit.com/whirlpool.com' },
+      { name: 'Lloyd', logo: 'https://logo.clearbit.com/lloydac.in' },
+      { name: 'O General', logo: 'https://logo.clearbit.com/general.fujitsu.com' },
+      { name: 'Panasonic', logo: 'https://logo.clearbit.com/panasonic.com' }
+    ]
   },
   'geyser-repair': {
     title: 'Geyser Repair in Bengaluru',
@@ -129,7 +142,18 @@ export const serviceDetails = {
       { icon: 'Flame', text: 'Heating element issue' },
       { icon: 'Thermometer', text: 'Temperature problem' }
     ],
-    brands: ['Bajaj', 'Racold', 'AO Smith', 'Havells', 'V-Guard', 'Crompton', 'Orient', 'Usha', 'Venus', 'Hindware']
+    brands: [
+      { name: 'Bajaj', logo: 'https://logo.clearbit.com/bajajelectricals.com' },
+      { name: 'Racold', logo: 'https://logo.clearbit.com/racold.com' },
+      { name: 'AO Smith', logo: 'https://logo.clearbit.com/aosmith.com' },
+      { name: 'Havells', logo: 'https://logo.clearbit.com/havells.com' },
+      { name: 'V-Guard', logo: 'https://logo.clearbit.com/vguard.in' },
+      { name: 'Crompton', logo: 'https://logo.clearbit.com/crompton.co.in' },
+      { name: 'Orient', logo: 'https://logo.clearbit.com/orientelectric.com' },
+      { name: 'Usha', logo: 'https://logo.clearbit.com/usha.com' },
+      { name: 'Venus', logo: 'https://logo.clearbit.com/venusappliances.in' },
+      { name: 'Hindware', logo: 'https://logo.clearbit.com/hindware.com' }
+    ]
   },
   'refrigerator-repair': {
     title: 'Refrigerator Repair in Bengaluru',
@@ -142,7 +166,18 @@ export const serviceDetails = {
       { icon: 'Volume2', text: 'Unusual noise' },
       { icon: 'AlertCircle', text: 'Door not closing' }
     ],
-    brands: ['LG', 'Samsung', 'Whirlpool', 'Godrej', 'Haier', 'Bosch', 'IFB', 'Panasonic', 'Hitachi', 'Voltas']
+    brands: [
+      { name: 'LG', logo: 'https://logo.clearbit.com/lg.com' },
+      { name: 'Samsung', logo: 'https://logo.clearbit.com/samsung.com' },
+      { name: 'Whirlpool', logo: 'https://logo.clearbit.com/whirlpool.com' },
+      { name: 'Godrej', logo: 'https://logo.clearbit.com/godrej.com' },
+      { name: 'Haier', logo: 'https://logo.clearbit.com/haier.com' },
+      { name: 'Bosch', logo: 'https://logo.clearbit.com/bosch-home.com' },
+      { name: 'IFB', logo: 'https://logo.clearbit.com/ifbappliances.com' },
+      { name: 'Panasonic', logo: 'https://logo.clearbit.com/panasonic.com' },
+      { name: 'Hitachi', logo: 'https://logo.clearbit.com/hitachi.com' },
+      { name: 'Voltas', logo: 'https://logo.clearbit.com/voltas.com' }
+    ]
   },
   'washing-machine-repair': {
     title: 'Washing Machine Repair in Bengaluru',
@@ -155,7 +190,18 @@ export const serviceDetails = {
       { icon: 'AlertCircle', text: 'Error codes' },
       { icon: 'Power', text: 'Not starting' }
     ],
-    brands: ['LG', 'Samsung', 'Whirlpool', 'Bosch', 'IFB', 'Godrej', 'Haier', 'Panasonic', 'Videocon', 'Onida']
+    brands: [
+      { name: 'LG', logo: 'https://logo.clearbit.com/lg.com' },
+      { name: 'Samsung', logo: 'https://logo.clearbit.com/samsung.com' },
+      { name: 'Whirlpool', logo: 'https://logo.clearbit.com/whirlpool.com' },
+      { name: 'Bosch', logo: 'https://logo.clearbit.com/bosch-home.com' },
+      { name: 'IFB', logo: 'https://logo.clearbit.com/ifbappliances.com' },
+      { name: 'Godrej', logo: 'https://logo.clearbit.com/godrej.com' },
+      { name: 'Haier', logo: 'https://logo.clearbit.com/haier.com' },
+      { name: 'Panasonic', logo: 'https://logo.clearbit.com/panasonic.com' },
+      { name: 'Videocon', logo: 'https://logo.clearbit.com/videoconworld.com' },
+      { name: 'Onida', logo: 'https://logo.clearbit.com/onida.com' }
+    ]
   },
   'water-purifier-repair': {
     title: 'Water Purifier Repair in Bengaluru',
@@ -168,7 +214,18 @@ export const serviceDetails = {
       { icon: 'TrendingDown', text: 'Low water flow' },
       { icon: 'Power', text: 'Not working' }
     ],
-    brands: ['Kent', 'Aquaguard', 'Pureit', 'Livpure', 'Blue Star', 'Havells', 'AO Smith', 'LG', 'Philips', 'Tata Swach']
+    brands: [
+      { name: 'Kent', logo: 'https://logo.clearbit.com/kent.co.in' },
+      { name: 'Aquaguard', logo: 'https://logo.clearbit.com/aquaguard.co.in' },
+      { name: 'Pureit', logo: 'https://logo.clearbit.com/pureitwater.com' },
+      { name: 'Livpure', logo: 'https://logo.clearbit.com/livpure.com' },
+      { name: 'Blue Star', logo: 'https://logo.clearbit.com/bluestarindia.com' },
+      { name: 'Havells', logo: 'https://logo.clearbit.com/havells.com' },
+      { name: 'AO Smith', logo: 'https://logo.clearbit.com/aosmith.com' },
+      { name: 'LG', logo: 'https://logo.clearbit.com/lg.com' },
+      { name: 'Philips', logo: 'https://logo.clearbit.com/philips.com' },
+      { name: 'Tata Swach', logo: 'https://logo.clearbit.com/tataswach.com' }
+    ]
   },
   'other-appliances': {
     title: 'Other Appliance Repair in Bengaluru',
@@ -181,7 +238,18 @@ export const serviceDetails = {
       { icon: 'Wind', text: 'Fan repair' },
       { icon: 'Lightbulb', text: 'Other appliances' }
     ],
-    brands: ['Samsung', 'LG', 'IFB', 'Bosch', 'Whirlpool', 'Bajaj', 'Philips', 'Prestige', 'Pigeon', 'Havells']
+    brands: [
+      { name: 'Samsung', logo: 'https://logo.clearbit.com/samsung.com' },
+      { name: 'LG', logo: 'https://logo.clearbit.com/lg.com' },
+      { name: 'IFB', logo: 'https://logo.clearbit.com/ifbappliances.com' },
+      { name: 'Bosch', logo: 'https://logo.clearbit.com/bosch-home.com' },
+      { name: 'Whirlpool', logo: 'https://logo.clearbit.com/whirlpool.com' },
+      { name: 'Bajaj', logo: 'https://logo.clearbit.com/bajajelectricals.com' },
+      { name: 'Philips', logo: 'https://logo.clearbit.com/philips.com' },
+      { name: 'Prestige', logo: 'https://logo.clearbit.com/prestigesmartcity.com' },
+      { name: 'Pigeon', logo: 'https://logo.clearbit.com/pigeonindia.in' },
+      { name: 'Havells', logo: 'https://logo.clearbit.com/havells.com' }
+    ]
   }
 };
 
