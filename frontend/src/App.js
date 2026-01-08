@@ -20,11 +20,11 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/ac-repair" element={<ACRepair />} />
-          <Route path="/geyser-repair" element={<GeyserRepair />} />
-          <Route path="/refrigerator-repair" element={<RefrigeratorRepair />} />
-          <Route path="/washing-machine-repair" element={<WashingMachineRepair />} />
-          <Route path="/water-purifier-repair" element={<WaterPurifierRepair />} />
+          <Route path="/ac-repair-service" element={<ACRepair />} />
+          <Route path="/geyser-repair-service" element={<GeyserRepair />} />
+          <Route path="/refrigerator-repair-service" element={<RefrigeratorRepair />} />
+          <Route path="/washing-machine-repair-service" element={<WashingMachineRepair />} />
+          <Route path="/water-purifier-repair-service" element={<WaterPurifierRepair />} />
           <Route path="/other-appliances" element={<OtherAppliances />} />
           <Route path="/thank-you" element={<ThankYou />} />
         </Routes>
