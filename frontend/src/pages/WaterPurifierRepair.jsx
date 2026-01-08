@@ -9,7 +9,7 @@ const WaterPurifierRepair = () => {
       <SEO 
         title="RO Water Purifier Repair Service Near Me | Orvigo"
         description="Best RO service and repair at your doorstep. We fix Kent, Aquaguard & all brands. Filter change, installation & maintenance at low cost. Call us!"
-        canonical="/water-purifier-repair"
+        canonical="/water-purifier-repair-service"
       />
       <ServicePage 
         serviceKey="water-purifier-repair"

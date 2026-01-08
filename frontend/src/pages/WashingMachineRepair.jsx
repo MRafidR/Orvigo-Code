@@ -9,7 +9,7 @@ const WashingMachineRepair = () => {
       <SEO 
         title="Washing Machine Repair Service at Home | Orvigo"
         description="Reliable washing machine repair service for top load, front load & semi-automatic. Professional doorstep repair with 100% satisfaction. Book online!"
-        canonical="/washing-machine-repair"
+        canonical="/washing-machine-repair-service"
       />
       <ServicePage 
         serviceKey="washing-machine-repair"

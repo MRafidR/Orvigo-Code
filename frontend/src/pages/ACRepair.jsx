@@ -9,7 +9,7 @@ const ACRepair = () => {
       <SEO 
         title="Top AC Repair & Service Near Me - 90 Mins | Orvigo"
         description="Need urgent AC repair? We offer same-day split & window AC service at doorstep. 30-day warranty, gas refill & verified experts. Get a free quote today!"
-        canonical="/ac-repair"
+        canonical="/ac-repair-service"
       />
       <ServicePage 
         serviceKey="ac-repair"

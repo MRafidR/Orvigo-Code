@@ -9,7 +9,7 @@ const GeyserRepair = () => {
       <SEO 
         title="Geyser Repair Service at Home - Low Cost | Orvigo"
         description="Facing water heating issues? Best geyser repair service for all brands. Instant fix, genuine spares & low inspection charges. Book a technician now."
-        canonical="/geyser-repair"
+        canonical="/geyser-repair-service"
       />
       <ServicePage 
         serviceKey="geyser-repair"

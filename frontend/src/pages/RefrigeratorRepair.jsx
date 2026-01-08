@@ -9,7 +9,7 @@ const RefrigeratorRepair = () => {
       <SEO 
         title="Doorstep Fridge Repair Service Near Me | Orvigo"
         description="Trusted refrigerator repair near you. Expert technicians for single & double door fridges. Gas refilling & part replacement with warranty. Call today!"
-        canonical="/refrigerator-repair"
+        canonical="/refrigerator-repair-service"
       />
       <ServicePage 
         serviceKey="refrigerator-repair"
